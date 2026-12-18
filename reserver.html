@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réserver un créneau de sport à Bordeaux – SportNow</title>
+  <meta name="description" content="Réserve une séance de sport à Bordeaux sans abonnement : escalade, yoga, boxe, padel, cycling. Filtre par sport, quartier et horaire.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html" aria-label="SportNow – accueil">Sport<span>Now</span></a>
+      <nav aria-label="Navigation principale">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Ouvrir le menu">
+        <label for="nav-toggle" class="burger" aria-hidden="true">&#9776;</label>
+        <ul class="menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="informations.html">Informations</a></li>
+        <li><a href="formulaire.html">Formulaire</a></li>
+        <li><a href="reserver.html" aria-current="page">Réserver</a></li>
+        <li><a href="concept.html">Concept</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <section class="heros">
+      <div class="conteneur">
+        <span class="sur-titre">Réservation à la séance</span>
+        <h1>Réserver un créneau</h1>
+        <p class="accroche">Choisis ton sport, ton quartier et ton horaire. Prix affiché, zéro abonnement.</p>
+        <p class="note">Démonstration : les créneaux, prix et disponibilités sont fictifs et la réservation est simulée.</p>
+      </div>
+    </section>
+
+    <section class="fond-gris" style="padding-top:2rem">
+      <div class="conteneur">
+
+        <form class="filtres" id="filtres" aria-label="Filtres des créneaux" onsubmit="return false">
+          <div>
+            <label for="f-sport">Sport</label>
+            <select id="f-sport">
+              <option value="tous">Tous</option>
+              <option value="escalade">Escalade</option>
+              <option value="yoga">Yoga / Pilates</option>
+              <option value="boxe">Boxe</option>
+              <option value="padel">Padel / Squash</option>
+              <option value="cycling">Cycling</option>
+              <option value="cross">Cross-training</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-zone">Quartier / zone</label>
+            <select id="f-zone">
+              <option value="tous">Tous</option>
+              <option value="bastide">Bastide / Darwin</option>
+              <option value="chartrons">Chartrons</option>
+              <option value="centre">Centre / Victoire</option>
+              <option value="talence">Talence / Pessac</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-heure">Créneau horaire</label>
+            <select id="f-heure">
+              <option value="tous">Tous</option>
+              <option value="happy">Heures creuses « Happy Hour »</option>
+              <option value="soir">Soir (à partir de 18 h)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-contour" id="f-reset">Réinitialiser</button>
+        </form>
+
+        <p class="compteur" id="compteur" aria-live="polite"></p>
+        <div class="grille g3" id="grille"></div>
+        <div class="vide" id="vide">
+          <h3>Aucun créneau ne correspond</h3>
+          <p>Essaie d’élargir tes filtres, ou <a href="formulaire.html">dis-nous ce que tu cherches</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tunnel de réservation simulé -->
+    <dialog id="modale" aria-labelledby="modale-titre">
+      <div class="modale-tete"><h2 id="modale-titre">Confirmer ma pré-réservation</h2></div>
+      <div class="modale-corps">
+
+        <div id="etape-form">
+          <div class="recap" id="recap-choix"></div>
+          <form id="form-resa" novalidate>
+            <div class="champ">
+              <label for="prenom">Prénom</label>
+              <input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
+            </div>
+            <div class="champ">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <label class="case">
+              <input type="checkbox" id="consent" required>
+              <span>J’accepte que SportNow utilise mon prénom et mon e-mail pour confirmer cette pré-réservation et me recontacter (RGPD, voir <a href="formulaire.html#rgpd">détails</a>).</span>
+            </label>
+            <p class="erreur" id="erreur" role="alert"></p>
+            <div class="groupe-boutons" style="margin-top:0">
+              <button type="submit" class="btn">Confirmer la pré-réservation</button>
+              <button type="button" class="btn btn-contour" data-fermer>Annuler</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="etape-ok" hidden>
+          <p><strong id="ok-message"></strong></p>
+          <div class="recap" id="recap-final"></div>
+          <p class="note">Pré-réservation factice : aucun paiement n’a été effectué. Le paiement réel sera activé au lancement de l’application SportNow.</p>
+          <div class="groupe-boutons">
+            <button type="button" class="btn" data-fermer>Fermer</button>
+            <a class="btn btn-contour" href="formulaire.html">Être recontacté au lancement</a>
+          </div>
+        </div>
+
+      </div>
+    </dialog>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="pied-grille">
+        <div>
+          <p class="logo" style="font-size:1.4rem">Sport<span>Now</span></p>
+          <p>Le Deliveroo du sport à Bordeaux : réservez une séance, pratiquez, sans abonnement.</p>
+        </div>
+        <div>
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="informations.html">Informations</a></li>
+            <li><a href="formulaire.html">Formulaire</a></li>
+            <li><a href="reserver.html">Réserver</a></li>
+            <li><a href="concept.html">Concept</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:contact@sportnow-bordeaux.fr">contact@sportnow-bordeaux.fr</a></li>
+            <li>Instagram : @sportnow.bordeaux</li>
+            <li>Bordeaux &amp; Bordeaux Métropole</li>
+          </ul>
+        </div>
+      </div>
+      <p class="pied-bas">&copy; 2026 SportNow – Projet fictif réalisé dans le cadre du TP « Création d’un site vitrine » (M2 STAPS). Équipe : Laurine, Thaïs, Enguerran. Données personnelles traitées conformément au RGPD : voir la page <a href="formulaire.html#rgpd">Formulaire</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // Créneaux fictifs chez des structures bordelaises
+    var CRENEAUX = [
+      { id: 1,  club: "Arkose",                     disc: "Escalade de bloc",       sport: "escalade", zone: "bastide",   zoneNom: "Bastide / Darwin",  jour: "Mar.", debut: 12, fin: 13, prix: 12, places: 6,  img: "arkose-escalade.jpg",   alt: "Grimpeur en salle d’escalade de bloc chez Arkose" },
+      { id: 2,  club: "Arkose",                     disc: "Escalade de bloc",       sport: "escalade", zone: "bastide",   zoneNom: "Bastide / Darwin",  jour: "Jeu.", debut: 19, fin: 20.5, prix: 16, places: 3, img: "arkose-escalade.jpg",   alt: "Grimpeur en salle d’escalade de bloc chez Arkose" },
+      { id: 3,  club: "Yoga Pop",                   disc: "Yoga vinyasa",           sport: "yoga",     zone: "centre",    zoneNom: "Centre / Victoire", jour: "Mar.", debut: 14, fin: 15, prix: 12, places: 8,  img: "yoga-pop-yoga.jpg",     alt: "Cours collectif de yoga dans un studio lumineux" },
+      { id: 4,  club: "Yoga Pop",                   disc: "Pilates tonique",        sport: "yoga",     zone: "centre",    zoneNom: "Centre / Victoire", jour: "Mer.", debut: 18.5, fin: 19.5, prix: 16, places: 2, img: "yoga-pop-yoga.jpg",   alt: "Cours collectif de yoga dans un studio lumineux" },
+      { id: 5,  club: "Le Bivouac Darwin",          disc: "Yoga et bien-être",      sport: "yoga",     zone: "bastide",   zoneNom: "Bastide / Darwin",  jour: "Lun.", debut: 11, fin: 12, prix: 12, places: 10, img: "bivouac-darwin.jpg",    alt: "Espace bien-être et yoga au Bivouac, écosystème Darwin" },
+      { id: 6,  club: "Le Bivouac Darwin",          disc: "Yoga du soir",           sport: "yoga",     zone: "bastide",   zoneNom: "Bastide / Darwin",  jour: "Ven.", debut: 18, fin: 19, prix: 16, places: 5,  img: "bivouac-darwin.jpg",    alt: "Espace bien-être et yoga au Bivouac, écosystème Darwin" },
+      { id: 7,  club: "Battling Club Bordeaux",     disc: "Boxe découverte",        sport: "boxe",     zone: "chartrons", zoneNom: "Chartrons",         jour: "Mer.", debut: 13, fin: 14, prix: 12, places: 7,  img: "battling-boxe.jpg",     alt: "Séance collective de boxe avec sacs de frappe" },
+      { id: 8,  club: "Battling Club Bordeaux",     disc: "Cross-training",         sport: "cross",    zone: "chartrons", zoneNom: "Chartrons",         jour: "Jeu.", debut: 18.5, fin: 19.5, prix: 19, places: 4, img: "battling-boxe.jpg",   alt: "Séance collective de boxe avec sacs de frappe" },
+      { id: 9,  club: "Battling Club Bordeaux",     disc: "Boxe cardio",            sport: "boxe",     zone: "chartrons", zoneNom: "Chartrons",         jour: "Sam.", debut: 10, fin: 11, prix: 16, places: 1,  img: "battling-boxe.jpg",     alt: "Séance collective de boxe avec sacs de frappe" },
+      { id: 10, club: "UCPA Sport Station Bordeaux",disc: "Padel (4 joueurs)",      sport: "padel",    zone: "talence",   zoneNom: "Talence / Pessac",  jour: "Mar.", debut: 15, fin: 16, prix: 16, places: 3,  img: "ucpa-padel.jpg",        alt: "Joueurs de padel sur un terrain couvert" },
+      { id: 11, club: "UCPA Sport Station Bordeaux",disc: "Squash",                 sport: "padel",    zone: "talence",   zoneNom: "Talence / Pessac",  jour: "Jeu.", debut: 20, fin: 21, prix: 19, places: 2,  img: "ucpa-padel.jpg",        alt: "Joueurs de padel sur un terrain couvert" },
+      { id: 12, club: "dynamo cycling",             disc: "Cycling énergie",        sport: "cycling",  zone: "centre",    zoneNom: "Centre / Victoire", jour: "Lun.", debut: 12.25, fin: 13, prix: 12, places: 9, img: "dynamo-cycling.jpg",  alt: "Cours collectif de cycling en salle avec ambiance lumineuse" },
+      { id: 13, club: "dynamo cycling",             disc: "Cycling soirée",         sport: "cycling",  zone: "centre",    zoneNom: "Centre / Victoire", jour: "Mer.", debut: 19, fin: 19.75, prix: 16, places: 6, img: "dynamo-cycling.jpg",  alt: "Cours collectif de cycling en salle avec ambiance lumineuse" }
+    ];
+
+    var grille = document.getElementById("grille");
+    var vide = document.getElementById("vide");
+    var compteur = document.getElementById("compteur");
+    var fSport = document.getElementById("f-sport");
+    var fZone = document.getElementById("f-zone");
+    var fHeure = document.getElementById("f-heure");
+    var modale = document.getElementById("modale");
+    var courant = null;
+
+    function heure(h) {
+      var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+      return hh + "h" + (mm < 10 ? "0" + mm : mm);
+    }
+    function horaire(c) { return c.jour + " " + heure(c.debut) + " – " + heure(c.fin); }
+    // Heures creuses : séances entre 10 h et 16 h
+    function estHappy(c) { return c.debut >= 10 && c.debut < 16; }
+    function estSoir(c) { return c.debut >= 18; }
+
+    function rendre() {
+      var s = fSport.value, z = fZone.value, h = fHeure.value;
+      var liste = CRENEAUX.filter(function (c) {
+        return (s === "tous" || c.sport === s) &&
+               (z === "tous" || c.zone === z) &&
+               (h === "tous" || (h === "happy" && estHappy(c)) || (h === "soir" && estSoir(c)));
+      });
+
+      grille.innerHTML = "";
+      liste.forEach(function (c) {
+        var el = document.createElement("article");
+        el.className = "carte creneau";
+        var peu = c.places <= 3;
+        el.innerHTML =
+          '<div class="media">' +
+            '<img src="images/' + c.img + '" alt="' + c.alt + '" loading="lazy">' +
+            (estHappy(c) ? '<span class="badge badge-happy">Happy Hour</span>' : '') +
+          '</div>' +
+          '<div class="corps">' +
+            '<h3>' + c.club + '</h3>' +
+            '<span class="meta">' + c.disc + ' · ' + c.zoneNom + '</span>' +
+            '<span class="horaire">' + horaire(c) + '</span>' +
+            '<div class="bas">' +
+              '<div><span class="prix">' + c.prix + ' €</span><br>' +
+              '<span class="places' + (peu ? ' peu' : '') + '">' + c.places + ' place' + (c.places > 1 ? 's' : '') + ' restante' + (c.places > 1 ? 's' : '') + '</span></div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-bloc" data-id="' + c.id + '">Réserver ce créneau</button>' +
+          '</div>';
+        grille.appendChild(el);
+      });
+
+      vide.style.display = liste.length ? "none" : "block";
+      compteur.textContent = liste.length + " créneau" + (liste.length > 1 ? "x" : "") + " disponible" + (liste.length > 1 ? "s" : "");
+    }
+
+    function ligne(c) {
+      return "<dl>" +
+        "<dt>Club</dt><dd>" + c.club + "</dd>" +
+        "<dt>Séance</dt><dd>" + c.disc + "</dd>" +
+        "<dt>Quartier</dt><dd>" + c.zoneNom + "</dd>" +
+        "<dt>Horaire</dt><dd>" + horaire(c) + "</dd>" +
+        "<dt>Prix</dt><dd><strong>" + c.prix + " €</strong>" + (estHappy(c) ? " (Happy Hour)" : "") + "</dd>" +
+        "</dl>";
+    }
+
+    function ouvrir(id) {
+      courant = CRENEAUX.filter(function (c) { return c.id === id; })[0];
+      if (!courant) { return; }
+      document.getElementById("recap-choix").innerHTML = ligne(courant);
+      document.getElementById("form-resa").reset();
+      document.getElementById("erreur").textContent = "";
+      document.getElementById("etape-form").hidden = false;
+      document.getElementById("etape-ok").hidden = true;
+      if (typeof modale.showModal === "function") { modale.showModal(); } else { modale.setAttribute("open", ""); }
+      document.getElementById("prenom").focus();
+    }
+
+    function fermer() {
+      if (typeof modale.close === "function") { modale.close(); } else { modale.removeAttribute("open"); }
+    }
+
+    grille.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-id]");
+      if (b) { ouvrir(parseInt(b.getAttribute("data-id"), 10)); }
+    });
+
+    [fSport, fZone, fHeure].forEach(function (f) { f.addEventListener("change", rendre); });
+    document.getElementById("f-reset").addEventListener("click", function () {
+      fSport.value = "tous"; fZone.value = "tous"; fHeure.value = "tous"; rendre();
+    });
+
+    modale.addEventListener("click", function (e) {
+      if (e.target.hasAttribute("data-fermer") || e.target === modale) { fermer(); }
+    });
+
+    document.getElementById("form-resa").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var prenom = document.getElementById("prenom").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var consent = document.getElementById("consent").checked;
+      var erreur = document.getElementById("erreur");
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      if (!prenom) { erreur.textContent = "Merci d’indiquer ton prénom."; return; }
+      if (!emailOk) { erreur.textContent = "Merci d’indiquer une adresse e-mail valide."; return; }
+      if (!consent) { erreur.textContent = "Merci d’accepter le traitement de tes données pour continuer."; return; }
+
+      // Simulation : aucune donnée n'est envoyée
+      var c = courant;
+      c.places = Math.max(0, c.places - 1);
+      document.getElementById("ok-message").textContent = "Merci " + prenom + ", ta pré-réservation est enregistrée !";
+      document.getElementById("recap-final").innerHTML = ligne(c) +
+        "<dl style='margin-top:.6rem'><dt>E-mail</dt><dd>" + email.replace(/</g, "&lt;") + "</dd><dt>Statut</dt><dd>Pré-réservation simulée</dd></dl>";
+      document.getElementById("etape-form").hidden = true;
+      document.getElementById("etape-ok").hidden = false;
+      rendre();
+    });
+
+    rendre();
+  })();
+  </script>
+</body>
+</html>
